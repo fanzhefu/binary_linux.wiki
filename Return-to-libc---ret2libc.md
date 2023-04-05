@@ -1,3 +1,4 @@
+
 ### 0. Address Space Layout Randomization (ASLR)                                                                                                           
 `┌──(kali㉿kali)-[~]`<br>
 `└─$ cat /proc/sys/kernel/randomize_va_space `<br>              
@@ -16,9 +17,21 @@
     `memcpy(buf, argv[1], strlen(argv[1]));`<br>
     `printf(buf);`<br>
 `}`<br>
-
+#### 1.1 compile
 `┌──(kali㉿kali)-[~/ret2libs]`<br>
 `└─$ cc -m32 vulnerable.c -mpreferred-stack-boundary=2 -o vulnerable`<br>
+#### 1.2 offset
+`┌──(kali㉿kali)-[~/ret2libs]`<br>
+`└─$ ./vulnerable `cyclic 20``<br>
+`zsh: segmentation fault  ./vulnerable `cyclic 20``<br>
+`┌──(kali㉿kali)-[~/ret2libs]`<br>
+`└─$ sudo dmesg`<br>
+`[92044.869694] vulnerable[766599]: segfault at 61616165 ip 0000000061616165 sp 00000000ffffd040 error 14 in libc.so.6[f7c00000+22000] likely on CPU 1 (core 1, socket 0)` <br>                                                 `
+`[92044.869739] Code: Unable to access opcode bytes at 0x6161613b.`<br>
+
+`┌──(kali㉿kali)-[~/ret2libs]`<br>
+`└─$ cyclic -l 0x61616165    `<br>
+`16`   <br>                                                                                                 
 
 ### 2. gdb
 ┌──(kali㉿kali)-[~/ret2libs]<br>
