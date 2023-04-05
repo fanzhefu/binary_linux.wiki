@@ -1,19 +1,46 @@
 ### file
+Help to determine the file type.<br>
+`$ file /bin/ls
+/bin/ls: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=15dfff3239aa7c3b16a71e6b2e3b6e4009dab998, for GNU/Linux 3.2.0, stripped`
 
 ### hexdump
+Display file contents in ASCII, decimal, hexadecimal, or octal.
 
 ### strings
+Print the strings of printable characters in files.
 
 ### ldd
+Print shared object dependencies.<br>
+`$ ldd /bin/ls`
+        `linux-vdso.so.1 (0x00007fffbf9d8000)`
+        `libselinux.so.1 => /lib/x86_64-linux-gnu/libselinux.so.1 (0x00007ff23a434000)`
+        `libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007ff23a24c000)`
+        `libpcre2-8.so.0 => /lib/x86_64-linux-gnu/libpcre2-8.so.0 (0x00007ff23a1ac000)`
+        `/lib64/ld-linux-x86-64.so.2 (0x00007ff23a4a4000)`
 
 ### readelf
+Display information about ELF files.
+1. find library dependencies of a binary file:<br>
+`$ readelf -d binary_file | grep NEEDED`
+ `0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]`
 
 ### objdump
- find the offset of the libc function printf: `objdump -tT /usr/lib/x86_64-linux-gnu/libc-2.31.so | grep "printf"`
+Display information from an object file.
+1. find the offset of the libc function printf:<br>
+`$ objdump -tT /usr/lib/x86_64-linux-gnu/libc-2.31.so | grep "printf"`</b>
+
+2. find library dependencies of a binary file:<br>
+`$ objdump -p binary_file | grep NEEDED `
+  `NEEDED               libc.so.6`
+
+### nm
+ List symbols from object files.
 
 ### ltrace
+A library call tracer.
 
 ### strace
+Trace system calls and signals.
 
 ### gdb
 
