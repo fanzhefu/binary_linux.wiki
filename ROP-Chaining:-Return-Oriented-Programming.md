@@ -29,6 +29,7 @@ rop1a.c<br>
 
  ┌──(kali㉿kali)-[~/rop]<br>
  └─$ gcc -m32 -fno-stack-protector -z execstack rop1a.c -o rop1a<br>
+
  ┌──(kali㉿kali)-[~/rop]<br>
  └─$ ./rop1a $(cyclic 200)<br>
  zsh: segmentation fault  ./rop1a $(cyclic 200)<br>
@@ -97,23 +98,24 @@ ROP 3!<br>
     `vulnerable(argv[1]);`<br>
     `return 0;`<br>
 `}`<br>
+<br>
 ┌──(kali㉿kali)-[~/rop]<br>
 └─$ gcc -m32 -fno-stack-protector -z execstack rop1b.c -o rop1b<br>
-                 <br>                                                                                                           
+<br>                                                                                                           
 ┌──(kali㉿kali)-[~/rop]<br>
 └─$ ./rop1b $(cyclic 200)<br>
 zsh: segmentation fault  ./rop1b $(cyclic 200)<br>
-                 <br>                                                                                                           
+<br>                                                                                                           
 ┌──(kali㉿kali)-[~/rop]<br>
 └─$ sudo dmesg |tail -n 2   <br>
 [sudo] password for kali: <br>
 [106640.325573] rop1b[894555]: segfault at 62616164 ip 0000000062616164 sp 00000000ffffcf70 error 14 in libc.so.6[f7c00000+22000] likely on CPU 1 (core 1, socket 0)<br>
 [106640.325834] Code: Unable to access opcode bytes at 0x6261613a.<br>
-        <br>                                                                                                                    
+<br>                                                                                                                    
 ┌──(kali㉿kali)-[~/rop]<br>
 └─$ cyclic -l 0x62616164<br>
 112<br>
-        <br>                                                                                                                    
+<br>                                                                                                                    
 ┌──(kali㉿kali)-[~/rop]<br>
 └─$ <br>
 
