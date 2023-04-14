@@ -65,3 +65,16 @@ Trace system calls and signals.
     r.recvuntil("abc")
 
     r.interactive() # active shell
+
+### Dangerous C functions
+1. strcpy (does not specify a maximum length while copying)
+2. strncpy
+3. strcat
+4. printf
+5. sprint (format string vulnerability)
+6. scanf
+7. fgets
+8. gets
+9. getws
+10. memcpy
+11. memmove
