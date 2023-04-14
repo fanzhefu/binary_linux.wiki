@@ -45,3 +45,23 @@ Trace system calls and signals.
 ### gdb
 
 ### radare2
+
+### pwntools
+
+    from pwn import *
+    r = process("./file") # load target file tto run local
+    gdb.attach
+
+    r = remote("123.123.123.123",123) # connect to server with ip and port
+
+    payload = "this is payload"
+
+    # use to send payload
+    r.sendline(payload)
+    r.sendlineafter("abc",payload)
+
+    # do until receive needed data
+    r.recv()
+    r.recvuntil("abc")
+
+    r.interactive() # active shell
